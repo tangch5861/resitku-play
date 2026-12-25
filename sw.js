@@ -1,0 +1,54 @@
+const cacheName = "resitku-v0459";
+const root = self.registration.scope;
+const files = [
+  "index.html",
+  "app.js?v=0459",
+  "app.css?v=0459",
+  "worker.min.js",
+  "core.js",
+  "eng.traineddata.gz",
+  "manifest.webmanifest",
+  "icon192.png",
+  "icon512.png",
+].map((p) => root + p);
+self.addEventListener("install", (event) =>
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(cacheName);
+      await cache.addAll(
+        files.map((url) => new Request(url, { cache: "reload" })),
+      );
+      await self.skipWaiting();
+    })(),
+  ),
+);
+self.addEventListener("activate", (event) =>
+  event.waitUntil(
+    (async () => {
+      for (const k of await caches.keys())
+        if (k.startsWith("resitku-v") && k !== cacheName)
+          await caches.delete(k);
+      await self.clients.claim();
+    })(),
+  ),
+);
+self.addEventListener("fetch", (event) => {
+  const r = event.request;
+  if (r.method !== "GET" || !r.url.startsWith(root)) return;
+  const path = r.url.slice(root.length).split("?")[0];
+  if (r.mode === "navigate" && (!path || path === "index.html")) {
+    event.respondWith(
+      fetch(r)
+        .then((res) => {
+          if (!res.ok) throw Error();
+          return res;
+        })
+        .catch(() => caches.match(files[0], { cacheName })),
+    );
+    return;
+  }
+  if (files.includes(r.url))
+    event.respondWith(
+      caches.match(r, { cacheName }).then((hit) => hit || fetch(r)),
+    );
+});
