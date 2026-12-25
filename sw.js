@@ -1,9 +1,9 @@
-const cacheName = "resitku-v0459";
+const cacheName = "resitku-v0460";
 const root = self.registration.scope;
 const files = [
   "index.html",
-  "app.js?v=0459",
-  "app.css?v=0459",
+  "app.js?v=0460",
+  "app.css?v=0460",
   "worker.min.js",
   "core.js",
   "eng.traineddata.gz",
