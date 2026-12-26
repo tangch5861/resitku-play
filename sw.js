@@ -1,9 +1,9 @@
-const cacheName = "buktinest-v1079";
+const cacheName = "buktinest-v1080";
 const root = self.registration.scope;
 const files = [
-  "index.html?v=1079",
-  "app.js?v=1079",
-  "app.css?v=1079",
+  "index.html?v=1080",
+  "app.js?v=1080",
+  "app.css?v=1080",
   "worker.min.js",
   "pdf649.js","pdfworker649.bin",
   "core.js",
@@ -11,8 +11,8 @@ const files = [
   "manifest.webmanifest",
   "brand.webp",
   "logo.svg",
-  "icon192.png?v=1079",
-  "icon512.png?v=1079",
+  "icon192.png?v=1080",
+  "icon512.png?v=1080",
 ].map((p) => root + p);
 self.addEventListener("install", (event) =>
   event.waitUntil(
