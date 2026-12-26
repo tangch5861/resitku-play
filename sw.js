@@ -1,9 +1,9 @@
-const cacheName = "resitku-v0460";
+const cacheName = "buktinest-v0461";
 const root = self.registration.scope;
 const files = [
   "index.html",
-  "app.js?v=0460",
-  "app.css?v=0460",
+  "app.js?v=0461",
+  "app.css?v=0461",
   "worker.min.js",
   "core.js",
   "eng.traineddata.gz",
@@ -26,7 +26,10 @@ self.addEventListener("activate", (event) =>
   event.waitUntil(
     (async () => {
       for (const k of await caches.keys())
-        if (k.startsWith("resitku-v") && k !== cacheName)
+        if (
+          (k.startsWith("resitku-v") || k.startsWith("buktinest-v")) &&
+          k !== cacheName
+        )
           await caches.delete(k);
       await self.clients.claim();
     })(),
