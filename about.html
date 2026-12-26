@@ -78,7 +78,7 @@
     header {
       flex-wrap: wrap;
     }
-    select {
+    button {
       margin-left: auto;
       max-width: 100%;
       border: 1px solid #a8c3b7;
@@ -89,16 +89,59 @@
       font-size: 16px;
       min-height: 44px;
     }
+    dialog {
+      margin: auto auto 0;
+      width: min(100%, 510px);
+      box-sizing: border-box;
+      border: none;
+      border-radius: 24px 24px 0 0;
+      padding: 16px 18px calc(16px + env(safe-area-inset-bottom));
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #001f224f;
+    }
+    dialog button {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-bottom: 1px solid #eaf2ee;
+      font-weight: 600;
+    }
+    dialog button[aria-pressed="true"] {
+      background: #ddf7ec;
+    }
+    dialog button[aria-pressed="true"]:after {
+      content: "✓";
+      margin-left: auto;
+    }
+    dialog h2 {
+      display: flex;
+      align-items: center;
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+    dialog h2 button {
+      width: auto;
+    }
   </style>
   <header>
-    <img alt="" width="52" height="52" src="./icon192.png" />BuktiNest<select
-      aria-label="Language"
+    <img alt="" width="52" height="52" src="./icon192.png" />BuktiNest<button
+      id="choose"
+      aria-haspopup="dialog"
     >
-      <option value="auto">Auto</option>
-      <option value="en">English</option>
-      <option value="zh">中文</option>
-      <option value="ms">Bahasa Melayu</option>
-    </select>
+      Auto ▾
+    </button>
+    <dialog aria-labelledby="titleLang">
+      <h2>
+        <span id="titleLang">Language</span
+        ><button id="cancelLang">Cancel</button>
+      </h2>
+      <button value="auto">Auto</button><button value="en">English</button
+      ><button value="zh">中文</button><button value="ms">Bahasa Melayu</button>
+    </dialog>
   </header>
   <main>
     <span>Made for Malaysia</span>
@@ -138,7 +181,10 @@
     encrypted backup before clearing site data or changing phones.</small
   >
   <script>
-    const select = document.querySelector("select"),
+    let langChoice = "auto";
+    const launcher = document.querySelector("#choose"),
+      sheet = document.querySelector("dialog"),
+      options = [...sheet.querySelectorAll("button[value]")],
       nodes = [
         ...document.querySelectorAll(
           "main span,h1,main p,main a,article strong,article span,small",
@@ -186,21 +232,41 @@
     };
     function render() {
       const code =
-        select.value === "auto"
+        langChoice === "auto"
           ? (navigator.languages?.[0] || navigator.language || "en")
               .toLowerCase()
               .split(/[-_]/)[0]
-          : select.value;
+          : langChoice;
       const lang = ["ms", "zh"].includes(code) ? code : "en",
         [auto, label, title, ...lines] = copy[lang];
       document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
       document.title = title;
       document.querySelector("meta[name=description]").content = lines[2];
-      select.options[0].textContent = auto;
-      select.setAttribute("aria-label", label);
+      options[0].textContent = auto;
+      document.querySelector("#titleLang").textContent = label;
+      document.querySelector("#cancelLang").textContent = {
+        zh: "取消",
+        ms: "Batal",
+        en: "Cancel",
+      }[lang];
+      options.forEach((o) =>
+        o.setAttribute("aria-pressed", String(o.value === langChoice)),
+      );
+      launcher.textContent =
+        options.find((o) => o.value === langChoice).textContent + " ▾";
+      launcher.setAttribute("aria-label", label + " · " + launcher.textContent);
       nodes.forEach((n, i) => (n.textContent = lines[i]));
     }
-    select.onchange = render;
+    launcher.onclick = () => sheet.showModal();
+    document.querySelector("#cancelLang").onclick = () => sheet.close();
+    options.forEach(
+      (o) =>
+        (o.onclick = () => {
+          langChoice = o.value;
+          render();
+          sheet.close();
+        }),
+    );
     window.addEventListener("languagechange", render);
     render();
   </script>
