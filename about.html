@@ -124,7 +124,13 @@
       font-size: 20px;
     }
     dialog h2 button {
-      width: auto;
+      margin-left: auto;
+      min-height: 46px;
+      font-size: 24px;
+      border-radius: 50%;
+      background: #d8f7ee;
+      color: #00674f;
+      width: 46px;
     }
   </style>
   <header>
@@ -136,8 +142,7 @@
     </button>
     <dialog aria-labelledby="titleLang">
       <h2>
-        <span id="titleLang">Language</span
-        ><button id="cancelLang">Cancel</button>
+        <span id="titleLang">Language</span><button id="cancelLang">×</button>
       </h2>
       <button value="auto">Auto</button><button value="en">English</button
       ><button value="zh">中文</button><button value="ms">Bahasa Melayu</button>
@@ -244,11 +249,14 @@
       document.querySelector("meta[name=description]").content = lines[2];
       options[0].textContent = auto;
       document.querySelector("#titleLang").textContent = label;
-      document.querySelector("#cancelLang").textContent = {
-        zh: "取消",
-        ms: "Batal",
-        en: "Cancel",
-      }[lang];
+      document.querySelector("#cancelLang").setAttribute(
+        "aria-label",
+        {
+          zh: "取消",
+          ms: "Batal",
+          en: "Cancel",
+        }[lang],
+      );
       options.forEach((o) =>
         o.setAttribute("aria-pressed", String(o.value === langChoice)),
       );
@@ -257,6 +265,32 @@
       launcher.setAttribute("aria-label", label + " · " + launcher.textContent);
       nodes.forEach((n, i) => (n.textContent = lines[i]));
     }
+    let outsideStart;
+    const outside = (e) => {
+      const b = sheet.getBoundingClientRect();
+      return (
+        e.target === sheet &&
+        (e.clientX < b.left ||
+          e.clientX > b.right ||
+          e.clientY < b.top ||
+          e.clientY > b.bottom)
+      );
+    };
+    sheet.onpointerdown = (e) =>
+      (outsideStart = e.isPrimary && e.button === 0 && outside(e) ? e : null);
+    sheet.onpointercancel = () => (outsideStart = null);
+    sheet.onclick = (e) => {
+      if (
+        outsideStart &&
+        outside(e) &&
+        Math.hypot(
+          e.clientX - outsideStart.clientX,
+          e.clientY - outsideStart.clientY,
+        ) < 12
+      )
+        sheet.close();
+      outsideStart = null;
+    };
     launcher.onclick = () => sheet.showModal();
     document.querySelector("#cancelLang").onclick = () => sheet.close();
     options.forEach(
