@@ -1,11 +1,207 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#005b4a"><meta name="description" content="Scan receipts on your device, track spending in ringgit and organise evidence for Malaysian tax review.">
-<title>BuktiNest · Receipt organiser for Malaysia</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:840px;background:#f2f7f4;color:#113a33;font:17px/1.5 system-ui;padding:clamp(18px,5vw,54px)}header{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:750;letter-spacing:-1px}main{margin:26px 0;border-radius:28px;padding:clamp(24px,5vw,50px);background:radial-gradient(ellipse at top right,#188869,transparent 70%),#00483d;color:white}h1{letter-spacing:-.045em;font-size:clamp(36px,7vw,65px);line-height:1.08;margin:18px 0}p{max-width:520px}a{display:inline-block;background:#bdffda;color:#00382e;font-weight:700;padding:14px 24px;border-radius:15px;text-decoration:none;margin:14px 0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}article{background:white;border-radius:20px;padding:20px}strong{display:block;margin-bottom:8px;color:#00775b}small{display:block;margin:24px 4px}
-</style>
-<header><img alt="" width="52" height="52" src="./icon192.png">BuktiNest</header>
-<main>Made for Malaysia<h1>From paper receipts to a monthly spending report.</h1><p>Scan a receipt, check the details and see where your ringgit went. Start without an account.</p><a href="./">Open BuktiNest →</a></main>
-<section><article><strong>Scan offline</strong>Open once online. Once the scanner is ready, read photos and PDF pages on your device.</article><article><strong>Track spending</strong>Set budgets, compare periods and tap a chart to see the receipts behind each amount.</article><article><strong>Prepare for tax review</strong>Flag individual purchases, check evidence and export a yearly folder. Verify eligibility with HASiL.</article></section>
-<small>This preview shares browser storage with other pages on this GitHub Pages host. Use sample or redacted receipts. Keep originals and export an encrypted backup before clearing site data or changing phones.</small></html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta name="theme-color" content="#005b4a" /><meta
+    name="description"
+    content="Scan receipts on your device, track spending in ringgit and organise evidence for Malaysian tax review."
+  />
+  <title>BuktiNest · Receipt organiser for Malaysia</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 840px;
+      background: #f2f7f4;
+      color: #113a33;
+      font: 17px/1.5 system-ui;
+      padding: clamp(18px, 5vw, 54px);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 750;
+      letter-spacing: -1px;
+    }
+    main {
+      margin: 26px 0;
+      border-radius: 28px;
+      padding: clamp(24px, 5vw, 50px);
+      background:
+        radial-gradient(ellipse at top right, #188869, transparent 70%), #00483d;
+      color: white;
+    }
+    h1 {
+      letter-spacing: -0.045em;
+      font-size: clamp(36px, 7vw, 65px);
+      line-height: 1.08;
+      margin: 18px 0;
+    }
+    p {
+      max-width: 520px;
+    }
+    a {
+      display: inline-block;
+      background: #bdffda;
+      color: #00382e;
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 15px;
+      text-decoration: none;
+      margin: 14px 0;
+    }
+    section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+    article {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+    }
+    strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #00775b;
+    }
+    small {
+      display: block;
+      margin: 24px 4px;
+    }
+    header {
+      flex-wrap: wrap;
+    }
+    select {
+      margin-left: auto;
+      max-width: 100%;
+      border: 1px solid #a8c3b7;
+      border-radius: 12px;
+      padding: 10px;
+      background: white;
+      color: #005b4a;
+      font-size: 16px;
+      min-height: 44px;
+    }
+  </style>
+  <header>
+    <img alt="" width="52" height="52" src="./icon192.png" />BuktiNest<select
+      aria-label="Language"
+    >
+      <option value="auto">Auto</option>
+      <option value="en">English</option>
+      <option value="zh">中文</option>
+      <option value="ms">Bahasa Melayu</option>
+    </select>
+  </header>
+  <main>
+    <span>Made for Malaysia</span>
+    <h1>From paper receipts to a monthly spending report.</h1>
+    <p>
+      Scan a receipt, check the details and see where your ringgit went. Start
+      without an account.
+    </p>
+    <a href="./">Open BuktiNest →</a>
+  </main>
+  <section>
+    <article>
+      <strong>Scan offline</strong
+      ><span
+        >Open once online. Once the scanner is ready, read photos and PDF pages
+        on your device.</span
+      >
+    </article>
+    <article>
+      <strong>Track spending</strong
+      ><span
+        >Set budgets, compare periods and tap a chart to see the receipts behind
+        each amount.</span
+      >
+    </article>
+    <article>
+      <strong>Prepare for tax review</strong
+      ><span
+        >Flag individual purchases, check evidence and export a yearly folder.
+        Verify eligibility with HASiL.</span
+      >
+    </article>
+  </section>
+  <small
+    >This preview shares browser storage with other pages on this GitHub Pages
+    host. Use sample or redacted receipts. Keep originals and export an
+    encrypted backup before clearing site data or changing phones.</small
+  >
+  <script>
+    const select = document.querySelector("select"),
+      nodes = [
+        ...document.querySelectorAll(
+          "main span,h1,main p,main a,article strong,article span,small",
+        ),
+      ];
+    const copy = {
+      en: [
+        "Auto",
+        "Language",
+        document.title,
+        ...nodes.map((n) => n.textContent),
+      ],
+      zh: [
+        "自动",
+        "语言",
+        "BuktiNest · 马来西亚收据管理",
+        "为马来西亚用户设计",
+        "拍下收据，轻松查看每月支出。",
+        "扫描收据、核对资料，看看每一笔钱花在哪里。无需注册。",
+        "打开 BuktiNest →",
+        "离线扫描",
+        "首次联网打开，待扫描器准备就绪，即可在设备上离线识别照片和 PDF 页面。",
+        "追踪支出",
+        "设定预算、比较不同时期的支出，轻点图表查看对应收据。",
+        "整理报税凭证",
+        "标记要核对的项目、检查凭证并导出年度资料。请向 HASiL 确认减免资格。",
+        "此预览版与同一 GitHub Pages 主机的其他页面共享浏览器存储。请使用示例或已遮盖敏感信息的收据。保留原件，清除数据或换手机前请导出加密备份。",
+      ],
+      ms: [
+        "Automatik",
+        "Bahasa",
+        "BuktiNest · Pengurus resit Malaysia",
+        "Untuk rakyat Malaysia",
+        "Dari resit kertas ke laporan bulanan.",
+        "Imbas resit, semak butiran dan lihat ke mana wang anda dibelanjakan. Mulakan tanpa akaun.",
+        "Buka BuktiNest →",
+        "Imbas di luar talian",
+        "Buka sekali dengan internet. Apabila pengimbas sedia, baca foto dan halaman PDF pada peranti anda.",
+        "Jejaki perbelanjaan",
+        "Tetapkan bajet, bandingkan tempoh dan ketik carta untuk melihat resit berkaitan.",
+        "Sediakan dokumen cukai",
+        "Tandakan pembelian, semak bukti dan eksport folder tahunan. Sahkan kelayakan dengan HASiL.",
+        "Pratonton ini berkongsi storan pelayar dengan halaman lain pada hos GitHub Pages ini. Gunakan resit contoh atau lindungi maklumat sensitif. Simpan resit asal dan eksport sandaran disulitkan sebelum memadam data atau menukar telefon.",
+      ],
+    };
+    function render() {
+      const code =
+        select.value === "auto"
+          ? (navigator.languages?.[0] || navigator.language || "en")
+              .toLowerCase()
+              .split(/[-_]/)[0]
+          : select.value;
+      const lang = ["ms", "zh"].includes(code) ? code : "en",
+        [auto, label, title, ...lines] = copy[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+      document.title = title;
+      document.querySelector("meta[name=description]").content = lines[2];
+      select.options[0].textContent = auto;
+      select.setAttribute("aria-label", label);
+      nodes.forEach((n, i) => (n.textContent = lines[i]));
+    }
+    select.onchange = render;
+    window.addEventListener("languagechange", render);
+    render();
+  </script>
+</html>
