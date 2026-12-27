@@ -1,4 +1,4 @@
-// Refresh the cached app for updated cookie wording.
+// Refresh the cached app for privacy preference controls.
 const cacheName = "buktinest-v2103";
 const root = self.registration.scope;
 const files = [
