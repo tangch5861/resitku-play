@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>BuktiNest</title>
+<script>
+(()=>{
+ const id="G-T9EC44HHM1", root=new URL("./",location.href).href;
+ const allowed=()=>localStorage.getItem("buktinest-analytics-v1")==="yes";
+ if(parent===window||!allowed()||!["https://buktinest.cheehong.cloud/","https://tangch5861.github.io/resitku-play/"].includes(root))return;
+ const events=new Set(["page_view","app_install","standalone_open","receipt_scan","receipt_save","tax_centre_open","drive_backup_success","drive_backup_failure","sample_scan","sample_save","language_en","language_ms","language_zh"]);
+ const page={page_location:root+(location.hash==="#landing"?"about.html":""),page_title:"BuktiNest",page_referrer:""};
+ window.dataLayer=[];
+ function gtag(){window.dataLayer.push(arguments)}
+ gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+ gtag("set",{...page,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_prefix:"bnusage",cookie_domain:"none",cookie_path:new URL(root).pathname});
+ gtag("js",new Date());
+ gtag("config",id,{send_page_view:false});
+ window.addEventListener("message",e=>{
+   if(e.origin===location.origin&&e.source===parent&&events.has(e.data)&&allowed())
+     gtag("event",e.data,{...page,send_to:id});
+ });
+ const s=document.createElement("script");s.async=true;s.referrerPolicy="no-referrer";
+ s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.append(s);
+})();
+</script>

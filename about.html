@@ -185,6 +185,8 @@
     host. Use sample or redacted receipts. Keep originals and export an
     encrypted backup before clearing site data or changing phones.</small
   >
+  <p style="padding:14px;line-height:1.5"><label><input id="usage" type="checkbox"> <span id="usageText">Allow optional Google Analytics cookies for visits, language, device and feature use across BuktiNest on this site. No receipt content or account details. Uncheck to withdraw.</span></label></p>
+  <script src="./usage.js?v=2103"></script>
   <script>
     let langChoice = "auto";
     const launcher = document.querySelector("#choose"),
@@ -245,6 +247,7 @@
       const lang = ["ms", "zh"].includes(code) ? code : "en",
         [auto, label, title, ...lines] = copy[lang];
       document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+      const usageText=document.getElementById("usageText");usageText.dataset.en??=usageText.textContent;usageText.textContent=lang==="zh"?"允许 Google Analytics 使用 Cookie 统计访问、语言、设备和功能使用情况。不发送收据内容或账户资料。取消勾选即可退出。":lang==="ms"?"Benarkan kuki Google Analytics untuk lawatan, bahasa, peranti dan penggunaan ciri. Tiada kandungan resit atau butiran akaun. Nyahtanda untuk menarik balik.":usageText.dataset.en;
       document.title = title;
       document.querySelector("meta[name=description]").content = lines[2];
       options[0].textContent = auto;
