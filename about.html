@@ -66,7 +66,7 @@ section{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;border-top:1px
     host. Use sample or redacted receipts. Keep originals and export an
     encrypted backup before clearing site data or changing phones.</small
   >
-  <p style="padding:14px;line-height:1.5"><label><input id="usage" type="checkbox"> <span id="usageText">Allow optional Google Analytics cookies for visits, language, device and feature use across BuktiNest on this site. No receipt content or account details. Uncheck to withdraw.</span></label></p>
+  <p style="padding:14px;line-height:1.5"><label><input id="usage" type="checkbox"> <span id="usageText">Allow Google Analytics cookies to help us make BuktiNest easier to use. Your receipts and spending amounts stay private.</span></label></p>
   </footer><script src="./usage.js?v=2103"></script>
   <script>
     let step=0,words;
@@ -136,7 +136,7 @@ document.querySelector('#try').onclick=()=>{show((step+1)%3);document.querySelec
       const lang = ["ms", "zh"].includes(code) ? code : "en",
         [auto, label, title, ...lines] = copy[lang];
       document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
-      const usageText=document.getElementById("usageText");usageText.dataset.en??=usageText.textContent;usageText.textContent=lang==="zh"?"允许 Google Analytics 使用 Cookie 统计访问、语言、设备和功能使用情况。不发送收据内容或账户资料。取消勾选即可退出。":lang==="ms"?"Benarkan kuki Google Analytics untuk lawatan, bahasa, peranti dan penggunaan ciri. Tiada kandungan resit atau butiran akaun. Nyahtanda untuk menarik balik.":usageText.dataset.en;
+      const usageText=document.getElementById("usageText");usageText.dataset.en??=usageText.textContent;usageText.textContent=lang==="zh"?"允许使用 Google Analytics Cookie，帮助我们让 BuktiNest 更好用。收据和消费金额不会发送给 Google Analytics。":lang==="ms"?"Benarkan kuki Google Analytics untuk membantu kami memudahkan penggunaan BuktiNest. Resit dan jumlah belanja anda kekal sulit.":usageText.dataset.en;
       words=({en:['Try demo ↓','Interactive example','Scan','Spending','Tax review','June spending','Food','Shopping','This purchase brought shopping from RM220 to RM268.90.','Selected for review','You choose the items. Check eligibility with HASiL.','Where did your ringgit go?','Scan receipts and see your monthly spending. Choose which purchases to keep for tax review. No account needed.'],zh:['体验示例 ↓','互动示例','扫描','支出','报税核对','六月支出','餐饮','购物','加上这笔消费，购物支出从 RM220 增至 RM268.90。','已选待核对金额','自行选择项目，请向 HASiL 确认减免资格。','钱都花去哪了？','扫描收据，查看每月支出。需要报税时，只标记想核对的项目。无需注册。'],ms:['Cuba demo ↓','Contoh interaktif','Imbas','Belanja','Cukai','Belanja Jun','Makanan','Belian','Jumlah belian meningkat daripada RM220 kepada RM268.90.','Jumlah untuk semakan','Pilih item sendiri. Semak kelayakan dengan HASiL.','Ke mana perginya wang anda?','Imbas resit dan lihat belanja bulanan. Pilih item untuk semakan cukai. Tanpa pendaftaran.']})[lang];
 lines[1]=words[11];lines[2]=words[12];
 document.querySelector('#try').textContent=words[0];
