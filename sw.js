@@ -1,10 +1,10 @@
 // Refresh the cached app for privacy preference controls.
-const cacheName = "buktinest-v2103";
+const cacheName = "buktinest-v2104";
 const root = self.registration.scope;
 const files = [
-  "index.html?v=2103",
-  "app.js?v=2103",
-  "app.css?v=2103",
+  "index.html?v=2104",
+  "app.js?v=2104",
+  "app.css?v=2104",
   "worker.min.js",
   "pdf649.js","pdfworker649.bin",
   "core.js",
@@ -12,8 +12,8 @@ const files = [
   "manifest.webmanifest",
   "brand.webp",
   "logo.svg",
-  "icon192.png?v=2103",
-  "icon512.png?v=2103",
+  "icon192.png?v=2104",
+  "icon512.png?v=2104",
 ].map((p) => root + p);
 self.addEventListener("install", (event) =>
   event.waitUntil(
